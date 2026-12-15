@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lagu-lagu buat Elfa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noir:#4C3D19; --kombu:#354024; --moss:#889063; --tan:#CFBB99; --bone:#E5D7C4;
+  --keropi:#CFE0A0; --paper:#F3EBDD;
+}
+*{box-sizing:border-box;margin:0}
+body{
+  font-family:"DM Sans",system-ui,sans-serif; color:var(--kombu);
+  background:var(--paper);
+  background-image:radial-gradient(var(--tan) 1.2px,transparent 1.4px);
+  background-size:22px 22px;
+  padding:16px; min-height:100vh;
+}
+.wrap{max-width:440px;margin:0 auto;display:grid;gap:16px}
+.card{
+  background:var(--bone); border-radius:22px; padding:18px;
+  box-shadow:0 2px 0 var(--tan), 0 10px 24px -12px rgba(53,64,36,.45);
+}
+.top{display:flex;gap:16px;align-items:center}
+.disc{
+  flex:none; width:112px; height:112px; border-radius:50%; position:relative;
+  background:
+    radial-gradient(circle,transparent 0 34%,rgba(255,255,255,.07) 35% 36%,transparent 37% 52%,rgba(255,255,255,.06) 53% 54%,transparent 55% 70%,rgba(255,255,255,.05) 71% 72%,transparent 73%),
+    var(--kombu);
+  box-shadow:0 6px 14px -6px var(--noir);
+}
+.disc svg{position:absolute;inset:0;width:100%;height:100%}
+.disc.spin{animation:spin 5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{font-family:Fraunces,serif;font-weight:600;font-size:1.55rem;line-height:1.1;color:var(--noir)}
+.sub{font-size:.88rem;color:var(--moss);margin-top:4px;font-weight:500}
+.controls{display:flex;align-items:center;gap:10px;margin-top:12px}
+.play{
+  width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--kombu);color:var(--keropi);font-size:1rem;
+  box-shadow:0 3px 0 var(--noir);
+}
+.play:active{transform:translateY(2px);box-shadow:0 1px 0 var(--noir)}
+.tag{font-size:.78rem;font-weight:700;background:var(--keropi);color:var(--kombu);padding:4px 10px;border-radius:99px}
+.embed{margin-top:16px;border-radius:14px;overflow:hidden;background:var(--tan)}
+.embed iframe{display:block;width:100%;border:0;height:152px}
+h2{font-family:Fraunces,serif;font-style:italic;font-weight:500;font-size:1.15rem;color:var(--noir);margin-bottom:10px}
+.list{display:grid;gap:8px;list-style:none;padding:0}
+.track{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  padding:8px 10px;border:0;border-radius:14px;cursor:pointer;
+  background:var(--paper);color:inherit;font:inherit;
+  transition:background .2s;
+}
+.track:hover{background:var(--keropi)}
+.track[aria-current="true"]{background:var(--moss);color:var(--paper)}
+.track:focus-visible,.play:focus-visible{outline:3px solid var(--kombu);outline-offset:2px}
+.thumb{
+  flex:none;width:40px;height:40px;border-radius:10px;
+  display:grid;place-items:center;font-size:1.1rem;background:var(--tan);
+}
+.track b{display:block;font-size:.93rem}
+.track small{font-size:.8rem;opacity:.75}
+.why{margin:6px 4px 4px;padding:12px 14px;background:var(--keropi);border-radius:12px;font-size:.9rem;line-height:1.6;white-space:pre-line}
+.why[hidden]{display:none}
+.hint{font-size:.82rem;color:var(--moss);margin:-4px 0 12px}
+.note{font-size:.8rem;color:var(--moss);text-align:center}
+@media (prefers-reduced-motion:reduce){.disc.spin{animation:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="card" aria-label="Sedang diputar">
+    <div class="top">
+      <div class="disc" id="disc" aria-hidden="true">
+        <svg viewBox="0 0 112 112">
+          <circle cx="56" cy="56" r="21" fill="#CFE0A0"/>
+          <circle cx="48.5" cy="52" r="5.5" fill="#fff"/><circle cx="63.5" cy="52" r="5.5" fill="#fff"/>
+          <circle cx="49.5" cy="52.5" r="2.4" fill="#354024"/><circle cx="62.5" cy="52.5" r="2.4" fill="#354024"/>
+          <path d="M47 62 Q56 68 65 62" stroke="#354024" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="43" cy="60" r="2.6" fill="#E9A0A0" opacity=".8"/><circle cx="69" cy="60" r="2.6" fill="#E9A0A0" opacity=".8"/>
+          <circle cx="56" cy="56" r="2" fill="#354024" opacity=".0"/>
+        </svg>
+      </div>
+      <div>
+        <h1 id="title">Lagu-lagu buat Elfa</h1>
+        <p class="sub" id="subtitle">Playlist kita</p>
+        <div class="controls">
+          <button class="play" id="play" aria-label="Putar playlist">▶</button>
+          <span class="tag">33 RPM</span>
+        </div>
+      </div>
+    </div>
+    <div class="embed"><iframe id="frame" title="Pemutar Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+  </section>
+
+  <section class="card" aria-label="Daftar lagu">
+    <h2>Lagu yang ingetin aku sama kamu</h2>
+    <p class="hint">Ketuk tiap lagu untuk baca kenapa aku inget kamu </p>
+    <ul class="list" id="list"></ul>
+  </section>
+
+  <p class="note">Tekan tombol putar di dalam pemutar Spotify untuk mulai mendengarkan.</p>
+</main>
+
+<script>
+/* ====== UBAH BAGIAN INI ======
+   PLAYLIST_ID: ID playlist Spotify (bagian setelah /playlist/ pada link, sebelum tanda ?)
+   TRACKS: tiap lagu, isi title, artist, dan id (bagian setelah /track/ pada link lagu) */
+const PLAYLIST_ID = "4NHm7R0nCkxqBEyL0nNcoE";
+const PLAYLIST_TITLE = "when elfa jadi lagu";
+const PLAYLIST_SUBTITLE = "Playlist kita";
+const TRACKS = [
+  { title: "A Sorrowful Reunion", artist: "Reality Club", emoji: "😭", id: "1aoN2IqlLDCqbeqLylN7BQ",
+    reason: "Lagu ini ingetin aku sama kamu karena kamu suka bangeett lagu ini, sampe dijadiin nama third ig kamuu"
+   },
+  { title: "I Thought I Saw Your Face Today", artist: "She&Him", emoji: "🌟", id: "0myRViRgmQ3J8izICXEAVO",
+    reason: "Kalo aku denger lagu ini jadi inget kamu, soalnya ini vibesnya kamuu bangett"
+   },
+  { title: "Besok Kita Pergi Makan", artist: "Sal Priadi", emoji: "🎂", id: "0xnzQ3Ek5X5r2pcbwIEQdc",
+    reason: "Ini lagu Sal Priaadi yang sama sama kita sukaa, vibesnya tuuh makan naspad habis TKA wkwkkw"
+   },
+  { title: "Begin Again", artist: "Taylor Swift", emoji: "😗", id: "05GsNucq8Bngd9fnd4fRa0",
+    reason: "Sumpaahh INII LAGU KAMU BANGETT ELL, apalagi pas masa masa kamuu samaa...."
+   },
+  { title: "Beautiful Boy", artist: "John Lennon", emoji: "😴", id: "5Sonv4VmN362mdHGCY4wyZ",
+    reason: "Aku juga suka lagu ini karena kamuu ell, ini tuuh ngingetinn aku kalo kamu post foto masa keciil atau nggak foto sama ayah kamuu ell"
+   },
+  { title: "2112", artist: "Reality Club", emoji: "😭", id: "5Gxwk3TSekI4GVMpFvPBEc",
+    reason: "Aku juga suka Reality club karena kamu, dan ini lagu yang sering kamu denger dan aku jadi suka jugaa"
+   },
+  { title: "So High School", artist: "Taylor Swift", emoji: "☺️", id: "1GP8VW5Wk2w2obkWjGCGXd",
+    reason: "Sumpaahh inii jugaa klo aku dengerr bagian Truth, dare, spin bottles You know how to ball, I know Aristotle"
+  },
+  
+]
+/* ============================= */
+
+const frame = document.getElementById("frame");
+const disc = document.getElementById("disc");
+const list = document.getElementById("list");
+const sub = document.getElementById("subtitle");
+document.getElementById("title").textContent = PLAYLIST_TITLE;
+sub.textContent = PLAYLIST_SUBTITLE;
+
+function load(kind, id, height){
+  frame.style.height = height + "px";
+  frame.src = "https://open.spotify.com/embed/" + kind + "/" + id + "?utm_source=generator&theme=0";
+}
+function mark(btn){
+  list.querySelectorAll(".track").forEach(b => b.removeAttribute("aria-current"));
+  list.querySelectorAll(".why").forEach(w => w.hidden = true);
+  if(btn){
+    btn.setAttribute("aria-current","true");
+    btn.nextElementSibling.hidden = false;
+  }
+}
+TRACKS.forEach(t => {
+  const li = document.createElement("li");
+  const b = document.createElement("button");
+  b.className = "track";
+  b.innerHTML = '<span class="thumb">' + t.emoji + '</span><span><b></b><small></small></span>';
+  b.querySelector("b").textContent = t.title;
+  b.querySelector("small").textContent = t.artist;
+    const why = document.createElement("div");
+  why.className = "why";
+  why.hidden = true;
+  why.textContent = t.reason || "";
+  b.addEventListener("click", () => {
+    if(b.getAttribute("aria-current") === "true"){ mark(null); return; }
+    if(t.id){ load("track", t.id, 152); sub.textContent = t.title + " · " + t.artist; }
+    else { load("playlist", PLAYLIST_ID, 352); sub.textContent = PLAYLIST_SUBTITLE; }
+    mark(b); disc.classList.add("spin");
+  });
+  li.appendChild(b); li.appendChild(why); list.appendChild(li);});
+
+document.getElementById("play").addEventListener("click", () => {
+  load("playlist", PLAYLIST_ID, 352);
+  sub.textContent = PLAYLIST_SUBTITLE;
+  mark(null);
+  disc.classList.toggle("spin");
+});
+
+load("playlist", PLAYLIST_ID, 352);
+</script>
+</body>
+</html>
